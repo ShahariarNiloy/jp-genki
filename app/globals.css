@@ -1,0 +1,104 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+:root {
+  color-scheme: light;
+}
+
+html {
+  -webkit-text-size-adjust: 100%;
+}
+
+body {
+  background-color: theme("colors.washi.DEFAULT");
+  color: theme("colors.sumi.DEFAULT");
+  /* Warm, playful backdrop: two soft color washes + a faint paper grain. */
+  background-image: radial-gradient(
+      42rem 42rem at 12% -8%,
+      rgba(124, 134, 224, 0.16),
+      transparent 60%
+    ),
+    radial-gradient(
+      38rem 38rem at 105% 0%,
+      rgba(244, 115, 158, 0.14),
+      transparent 55%
+    ),
+    radial-gradient(circle at 1px 1px, rgba(32, 36, 58, 0.03) 1px, transparent 0);
+  background-size: 100% 100%, 100% 100%, 22px 22px;
+  background-attachment: fixed, fixed, scroll;
+}
+
+/* Japanese text should breathe a little more. */
+.jp {
+  font-feature-settings: "palt" 1;
+  letter-spacing: 0.01em;
+}
+
+@layer components {
+  .card {
+    @apply rounded-3xl border border-washi-edge bg-washi-card shadow-card;
+  }
+  /* Interactive card: soft lift on hover, gentle squish on press. */
+  .card-tactile {
+    @apply card transition-all duration-200 ease-out hover:-translate-y-1 hover:shadow-lift active:translate-y-0 active:scale-[0.985];
+  }
+  .btn {
+    @apply inline-flex items-center justify-center gap-2 rounded-2xl px-5 py-2.5 text-sm font-semibold transition-all duration-150 ease-out active:scale-[0.96] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ai focus-visible:ring-offset-2 focus-visible:ring-offset-washi;
+  }
+  .btn-primary {
+    @apply btn bg-gradient-to-b from-ai-soft to-ai text-white shadow-[0_5px_0_0_theme(colors.ai.deep)] hover:brightness-105 active:translate-y-[3px] active:shadow-[0_2px_0_0_theme(colors.ai.deep)];
+  }
+  .btn-accent {
+    @apply btn bg-gradient-to-b from-sakura-soft to-sakura text-white shadow-[0_5px_0_0_#D14E7C] hover:brightness-105 active:translate-y-[3px] active:shadow-[0_2px_0_0_#D14E7C];
+  }
+  .btn-ghost {
+    @apply btn border-2 border-washi-edge bg-washi-card text-sumi hover:border-ai-soft hover:text-ai;
+  }
+  .eyebrow {
+    @apply text-xs font-bold uppercase tracking-[0.16em] text-ai;
+  }
+  .pill {
+    @apply inline-flex items-center gap-1.5 rounded-full px-3 py-1 text-xs font-bold;
+  }
+}
+
+/* Staggered entrance for grids — set --i on children. */
+@layer utilities {
+  .stagger > * {
+    opacity: 0;
+    animation: fade-up 0.5s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+    animation-delay: calc(var(--i, 0) * 70ms);
+  }
+  .flip-3d {
+    transform-style: preserve-3d;
+    transition: transform 0.5s cubic-bezier(0.34, 1.56, 0.64, 1);
+  }
+  .flip-3d.is-flipped {
+    transform: rotateY(180deg);
+  }
+  .flip-face {
+    backface-visibility: hidden;
+    -webkit-backface-visibility: hidden;
+  }
+  .flip-back {
+    transform: rotateY(180deg);
+  }
+}
+
+/* Respect reduced-motion preferences. */
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.001ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.001ms !important;
+  }
+  .stagger > * {
+    opacity: 1;
+  }
+  body {
+    background-attachment: scroll;
+  }
+}
